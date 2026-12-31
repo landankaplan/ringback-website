@@ -4,7 +4,7 @@ RingBack texts missed callers back in seconds from a home-service business's own
 
 - **Price:** $197/month, first month free, no contract
 - **Live site:** https://ringback-2wr.pages.dev
-- **Contact:** Landan — (321) 655-9321 — Rockledge, FL
+- **Contact:** Ringback997@gmail.com — Rockledge, FL
 
 ## What's here
 
