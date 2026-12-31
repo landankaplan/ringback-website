@@ -166,6 +166,12 @@ details .a{padding:0 22px 20px;color:var(--muted)}
 footer{padding:44px 0 110px;color:var(--muted);font-size:15px}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px}
 .foot a{color:var(--blue);font-weight:700;text-decoration:none;padding:6px 0;display:inline-block}
+/* demo video */
+.demo-video{max-width:920px;margin:0 auto}
+.demo-frame{position:relative;border-radius:24px;overflow:hidden;background:#06222e;box-shadow:0 24px 60px rgba(4,42,60,.28);border:1px solid var(--line)}
+.demo-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06222e}
+.demo-caption{text-align:center;color:var(--muted);font-size:16px;margin-top:18px}
+.demo-caption strong{color:var(--ink)}
 /* sticky mobile bar */
 .sticky-bar{display:none}
 @media(max-width:900px){
@@ -197,6 +203,7 @@ footer{padding:44px 0 110px;color:var(--muted);font-size:15px}
       <span class="word">Ring<span>Back</span></span>
     </a>
     <nav class="nav-links" aria-label="Page sections">
+      <a href="#demo">Watch demo</a>
       <a href="#how">How it works</a>
       <a href="#calculator">Calculator</a>
       <a href="#pricing">Pricing</a>
@@ -263,6 +270,22 @@ footer{padding:44px 0 110px;color:var(--muted);font-size:15px}
       </div>
     </div>
   </div>
+
+  <!-- DEMO VIDEO -->
+  <section id="demo" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Watch RingBack save a job</h2>
+        <p>43 seconds: an after-hours missed call becomes a booked job and a 5-star review.</p>
+      </div>
+      <div class="demo-video">
+        <div class="demo-frame">
+          <video controls preload="metadata" playsinline poster="ringback-demo-poster.jpg" src="ringback-demo.mp4" aria-label="RingBack demo video: a missed call gets an instant text back, the job is booked, and the customer leaves a five-star Google review."></video>
+        </div>
+        <p class="demo-caption"><strong>First month free.</strong> $197/month after that, no contract. Text or call <a href="tel:+13216559321">(321) 655-9321</a> to try it on your number.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- HOW IT WORKS -->
   <section class="alt" id="how">
