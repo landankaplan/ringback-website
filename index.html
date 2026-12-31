@@ -3,218 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RingBack — Never lose a job to a missed call</title>
-<meta name="description" content="RingBack texts missed callers back in seconds from your business number, helps book the job, and asks finished customers for a Google review. $197/month, first month free, no contract.">
+<title>RingBack — Never Miss a Job</title>
+<meta name="description" content="RingBack texts missed callers back in seconds, helps book the job, and asks finished customers for a Google review. $197/month, first month free, no contract.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#101828;--body:#475467;--muted:#667085;--line:#eaecf0;--bg:#fff;--soft:#f9fafb;--green:#067647;--green-dark:#05603a;--green-soft:#ecfdf3;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);--shadow-lg:0 12px 32px -12px rgba(16,24,40,.18),0 4px 12px -4px rgba(16,24,40,.08)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--body);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em}a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;border-radius:10px;padding:12px 20px;transition:background .15s;white-space:nowrap}
-.btn-primary{background:var(--green);color:#fff;box-shadow:var(--shadow)}.btn-primary:hover{background:var(--green-dark)}
-.btn-secondary{background:#fff;color:var(--ink);border:1px solid #d0d5dd;box-shadow:var(--shadow)}.btn-secondary:hover{background:var(--soft)}
-.btn svg{width:16px;height:16px;flex:none}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
-.section{padding:88px 0}.section-soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.section-head{max-width:640px;margin-bottom:48px}.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:14px}.section-head p{font-size:17px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center;color:#fff}.logo-mark svg{width:18px;height:18px}
-.nav-links{display:flex;gap:28px;font-size:14.5px;font-weight:500}.nav-links a{color:var(--body);text-decoration:none}.nav-links a:hover{color:var(--ink)}
-.nav .btn{padding:9px 16px;font-size:14px}@media(max-width:760px){.nav-links{display:none}}
-.hero{padding:80px 0 72px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,56px);font-weight:800;margin-bottom:20px}.hero h1 .accent{color:var(--green)}
-.hero-sub{font-size:18.5px;max-width:520px;margin-bottom:32px}.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.hero-note{font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-.hero-note span{display:inline-flex;align-items:center;gap:6px}.hero-note svg{width:15px;height:15px;color:var(--green)}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{padding:52px 0 56px}}
-.phone{width:min(340px,100%);margin:0 auto;background:#0b1220;border-radius:44px;padding:11px;box-shadow:var(--shadow-lg)}
-.phone-screen{background:#f6f7f9;border-radius:34px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
-.phone-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 6px;font-size:12.5px;font-weight:600;color:var(--ink)}
-.phone-notch{width:96px;height:24px;background:#0b1220;border-radius:14px}
-.chat-head{padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
-.chat-head strong{display:block;color:var(--ink);font-size:15px}.chat-head small{color:var(--muted);font-size:12.5px}
-.chat{padding:18px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
-.event{align-self:center;background:#eaecf0;color:#344054;font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;text-align:center}
-.event.missed{background:#fef3f2;color:#b42318}
-.bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
-.bubble.out{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
-.bubble.in{align-self:flex-start;background:#fff;color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px}
-.bubble small{display:block;margin-top:4px;font-size:11px;opacity:.75}
-.booked{align-self:stretch;background:#fff;border:1px solid #a6f4c5;border-radius:14px;padding:13px 15px;display:flex;gap:11px;align-items:center;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
-.booked .tick{width:34px;height:34px;flex:none;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
-.booked .tick svg{width:18px;height:18px}.booked strong{color:var(--ink);font-size:14.5px;display:block}.booked small{color:var(--muted);font-size:12.5px}
-@keyframes pop{to{opacity:1;transform:none}}.d1{animation-delay:.5s}.d2{animation-delay:1.3s}.d3{animation-delay:2.1s}.d4{animation-delay:3s}.d5{animation-delay:3.9s}
-.replay{align-self:center;background:none;border:none;font:inherit;font-size:13px;font-weight:600;color:var(--green);cursor:pointer;padding:4px 8px}
-.demo-frame{max-width:880px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:#000}
-.demo-frame video{display:block;width:100%;aspect-ratio:16/9}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.step-num{width:38px;height:38px;border-radius:10px;background:var(--green-soft);color:var(--green);font-weight:800;display:grid;place-items:center;margin-bottom:18px}
-.step h3{font-size:18px;font-weight:700;margin-bottom:8px}.step p{font-size:15px}
-@media(max-width:880px){.steps{grid-template-columns:1fr}}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.calc-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
-.calc-card label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:22px 0 8px}.calc-card label:first-child{margin-top:0}
-.calc-card output{float:right;color:var(--green);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--green);height:28px;cursor:pointer}
-.calc-result{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.calc-result .big{font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
-.calc-result p{font-size:14px;color:var(--muted)}
-.math-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.math-row:last-child{border-bottom:none}.math-row strong{color:var(--ink);white-space:nowrap}.math-row .pos{color:var(--green)}
-@media(max-width:880px){.calc-grid{grid-template-columns:1fr;gap:36px}}
-.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.stars{display:flex;gap:3px;color:#f79009;margin-bottom:16px}.stars svg{width:20px;height:20px}
-.review-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
-.review-card p{color:var(--ink);font-size:16.5px;margin-bottom:14px}.review-card small{color:var(--muted);font-size:13.5px}
-.check-list{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:12px;font-size:15.5px}
-.check-list li{display:flex;gap:10px;align-items:flex-start}.check-list svg{width:19px;height:19px;color:var(--green);flex:none;margin-top:2px}
-@media(max-width:880px){.review-grid{grid-template-columns:1fr;gap:36px}}
-.price-card{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:38px;box-shadow:var(--shadow-lg)}
-.price-badge{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.price{font-size:54px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}.price span{font-size:17px;font-weight:500;color:var(--muted)}
-.price-sub{margin:10px 0 26px;font-size:15px}.price-card .check-list{margin:0 0 30px}
-.price-card .btn{width:100%;justify-content:center;padding:14px 20px;font-size:16px}
-.price-foot{text-align:center;font-size:13.5px;color:var(--muted);margin-top:14px}
-.faq{max-width:760px;margin:0 auto}.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:600;color:var(--ink);font-size:16.5px}
-.faq summary::-webkit-details-marker{display:none}.faq summary svg{width:18px;height:18px;color:var(--muted);flex:none;transition:transform .2s}
-.faq details[open] summary svg{transform:rotate(45deg)}.faq details p{padding:0 2px 20px;font-size:15.5px;max-width:680px}
-.final{background:var(--ink);border-radius:24px;padding:64px 40px;text-align:center}
-.final h2{color:#fff;font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:14px}
-.final p{color:#d0d5dd;font-size:17px;max-width:520px;margin:0 auto 30px}
-footer{padding:44px 0 52px;border-top:1px solid var(--line);margin-top:88px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.foot a{color:var(--body);text-decoration:none;font-weight:500}.foot a:hover{color:var(--ink)}
-.h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:14px}.lead{font-size:17px}
-@media(max-width:640px){.section{padding:60px 0}.final{padding:44px 24px}.price-card{padding:30px 24px}}
-@media(prefers-reduced-motion:reduce){.bubble,.booked{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+:root{
+  --ink:#0b100e; --ink2:#101713; --panel:#151d18; --line:rgba(235,245,238,.13);
+  --paper:#f2f5f0; --muted:#a9b8ad; --accent:#3ddc84; --accent-ink:#062315;
+  --amber:#ffb224; --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.display{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+/* ---------- pill nav ---------- */
+nav{position:fixed;inset:18px 0 auto;z-index:50;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(13,19,16,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:19px;letter-spacing:-.03em;margin-right:14px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,220,132,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(61,220,132,.22)}50%{box-shadow:0 0 0 7px rgba(61,220,132,.05)}}
+.pill .links{display:flex;gap:2px}
+.pill .links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:9px 14px;border-radius:999px;transition:.25s}
+.pill .links a:hover{color:var(--paper);background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:14px 26px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 34px rgba(61,220,132,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(61,220,132,.38)}
+.btn-ghost{border:1px solid var(--line);color:var(--paper);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.pill .btn{padding:10px 20px;font-size:14px}
+/* ---------- immersive hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 50% 118%,rgba(61,220,132,.20),transparent 62%),
+    radial-gradient(800px 500px at 85% -10%,rgba(61,220,132,.10),transparent 60%),
+    linear-gradient(180deg,#0d130f 0%,var(--ink) 55%,#0a0f0c 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(235,245,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(235,245,238,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(75% 65% at 50% 45%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(75% 65% at 50% 45%,#000 30%,transparent 100%)}
+.hero-inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 20px 0;width:100%}
+.hero-kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.hero-kicker b{color:var(--accent);font-weight:700}
+.giant{position:relative;font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.035em;font-size:clamp(64px,15.5vw,218px);user-select:none}
+.giant .row{display:block;position:relative}
+.giant .back{color:transparent;-webkit-text-stroke:2px rgba(242,245,240,.34)}
+.giant .front{color:var(--paper);z-index:3}
+.giant .front em{font-style:normal;color:var(--accent)}
+.phone-stage{position:relative;z-index:2;margin-top:calc(clamp(64px,15.5vw,218px) * -.52);display:flex;justify-content:center;pointer-events:none}
+.phone{width:min(320px,74vw);aspect-ratio:320/600;background:#050807;border:1px solid rgba(255,255,255,.22);border-radius:46px;padding:11px;box-shadow:0 60px 120px rgba(0,0,0,.65),0 0 90px rgba(61,220,132,.14),inset 0 0 0 2px #1b241e;transform:rotate(-2deg);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-12px)}}
+.screen{height:100%;border-radius:37px;overflow:hidden;background:linear-gradient(180deg,#17211a,#0e1511 60%);display:flex;flex-direction:column;padding:20px 16px 16px;position:relative;text-align:left}
+.screen::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:88px;height:24px;background:#050807;border-radius:999px}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#cfe0d3;margin:2px 8px 22px}
+.chat-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900}
+.chat-head b{display:block;font-size:15px}
+.chat-head span{font-size:12px;color:var(--muted)}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.45;margin-bottom:10px;opacity:0;transform:translateY(14px) scale(.97);transition:.55s cubic-bezier(.2,.9,.25,1.2)}
+.msg.show{opacity:1;transform:none}
+.msg.sys{align-self:center;background:rgba(255,176,36,.14);border:1px solid rgba(255,176,36,.35);color:#ffd27a;font-size:12.5px;font-weight:600;border-radius:999px;padding:7px 14px;text-align:center}
+.msg.out{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:5px;font-weight:500}
+.msg.in{align-self:flex-start;background:#232e26;border-bottom-left-radius:5px}
+.booked{align-self:stretch;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.45);border-radius:18px;padding:14px 16px;margin-top:4px;opacity:0;transform:translateY(14px);transition:.55s cubic-bezier(.2,.9,.25,1.2)}
+.booked.show{opacity:1;transform:none}
+.booked small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.booked b{font-size:16px}
+.booked span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.hero-copy{position:relative;z-index:4;margin-top:-86px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center}
+.hero-sub{max-width:620px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted);margin-bottom:30px}
+.hero-sub b{color:var(--paper);font-weight:600}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-note{margin-top:20px;font-size:13.5px;color:var(--muted)}
+.hero-note b{color:var(--paper)}
+.scroll-cue{position:absolute;bottom:26px;left:34px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scroll-cue::after{content:"";width:1px;height:52px;background:linear-gradient(var(--accent),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-side{position:absolute;right:34px;bottom:26px;text-align:right;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);line-height:2}
+.hero-side b{color:var(--accent)}
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--ink2)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 30s linear infinite;font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(20px,3vw,32px);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(242,245,240,.4);white-space:nowrap}
+.marquee-track span b{color:var(--accent);-webkit-text-stroke:0;font-weight:800}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* ---------- sections ---------- */
+section{padding:130px 0}
+.sec-head{max-width:820px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(42px,6.4vw,84px);font-weight:900;text-transform:uppercase;line-height:.95;margin:20px 0 22px}
+.sec-head h2 em{font-style:normal;color:var(--accent)}
+.sec-head p{color:var(--muted);font-size:18px;line-height:1.65;max-width:640px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* demo */
+.demo-sec{padding:0}
+.demo-frame{position:relative;width:100%;aspect-ratio:16/8.2;max-height:88svh;background:#000;overflow:hidden}
+.demo-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.demo-label{position:absolute;left:34px;top:30px;z-index:2;pointer-events:none}
+.demo-label .display{font-size:clamp(30px,4.6vw,58px);font-weight:900;text-transform:uppercase;line-height:.95;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.demo-label .display em{font-style:normal;color:var(--accent)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:38px 34px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-6px);border-color:rgba(61,220,132,.45)}
+.step .num{font-family:Archivo,sans-serif;font-size:88px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(61,220,132,.55)}
+.step h3{font-size:24px;font-weight:800;margin:22px 0 12px}
+.step p{color:var(--muted);line-height:1.65;font-size:15.5px}
+.step .tag{position:absolute;top:26px;right:26px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(61,220,132,.4);padding:6px 12px;border-radius:999px}
+/* calculator */
+.calc-sec{background:var(--ink2);border-block:1px solid var(--line)}
+.calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.calc-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:42px}
+.field{margin-bottom:30px}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.field label output{color:var(--paper);font-family:Archivo,sans-serif;font-size:19px;font-weight:800}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--fill,50%),#2a362d var(--fill,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--paper);border:6px solid var(--accent);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper);border:6px solid var(--accent);cursor:pointer}
+.calc-result .big{font-family:Archivo,sans-serif;font-size:clamp(52px,6vw,84px);font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.calc-result p{color:var(--muted);line-height:1.65;margin:18px 0 28px;font-size:16.5px}
+.calc-result p b{color:var(--paper)}
+/* reviews */
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.stars{display:flex;gap:6px;margin:26px 0}
+.stars svg{width:40px;height:40px;fill:var(--amber);filter:drop-shadow(0 6px 18px rgba(255,178,36,.35))}
+.review-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px}
+.review-card .who{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.review-card .who .avatar{background:#2a362d;color:var(--paper)}
+.review-card .who b{display:block}
+.review-card .who span{color:var(--muted);font-size:13px}
+.review-card p{font-size:18px;line-height:1.65;color:#dbe6dc}
+.review-card .stars svg{width:20px;height:20px}
+.review-card .stars{margin:0 0 18px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+/* pricing */
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.price-card{background:linear-gradient(165deg,#18241b,#101713);border:1px solid rgba(61,220,132,.4);border-radius:32px;padding:52px 48px;box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 80px rgba(61,220,132,.08);position:relative;overflow:hidden}
+.price-card::after{content:"FIRST MONTH FREE";position:absolute;top:30px;right:-44px;transform:rotate(38deg);background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:900;letter-spacing:.14em;padding:8px 52px}
+.price{font-family:Archivo,sans-serif;font-size:clamp(72px,8vw,104px);font-weight:900;line-height:1;letter-spacing:-.04em}
+.price small{font-size:22px;color:var(--muted);font-weight:600;letter-spacing:0}
+.price-card ul{list-style:none;margin:34px 0 40px;display:grid;gap:15px}
+.price-card li{display:flex;gap:13px;align-items:flex-start;color:#dbe6dc;font-size:16px;line-height:1.5}
+.price-card li svg{flex:none;width:21px;height:21px;margin-top:1px;stroke:var(--accent)}
+.price-card .btn{width:100%;justify-content:center;padding:18px;font-size:16.5px}
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 4px;font-family:Archivo,sans-serif;font-size:clamp(19px,2.4vw,25px);font-weight:700;transition:color .25s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary .plus{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:400;transition:.35s}
+details[open] summary .plus{transform:rotate(45deg);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+details p{color:var(--muted);line-height:1.7;padding:0 4px 32px;max-width:700px;font-size:16px}
+/* final */
+.final{position:relative;text-align:center;padding:170px 0 150px;overflow:hidden;background:radial-gradient(900px 520px at 50% 125%,rgba(61,220,132,.22),transparent 65%),var(--ink2);border-top:1px solid var(--line)}
+.final .giant2{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.03em;font-size:clamp(56px,11vw,158px)}
+.final .giant2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.final p{color:var(--muted);font-size:18px;margin:34px auto 40px;max-width:560px;line-height:1.65}
+footer{padding:44px 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14.5px}
+.foot a{color:var(--paper);text-decoration:none;font-weight:600}
+.foot a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media(max-width:900px){
+  .steps,.calc-grid,.review-grid,.pricing{grid-template-columns:1fr}
+  section{padding:90px 0}
+  .pill .links{display:none}
+  .scroll-cue,.hero-side{display:none}
+  .hero-copy{margin-top:-54px}
+  .demo-frame{aspect-ratio:16/10}
+  .calc-card,.price-card{padding:34px 26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal,.msg,.booked{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="logo" href="#top" aria-label="RingBack home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>RingBack</a>
-<nav class="nav-links" aria-label="Main"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#calculator">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-<a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20start%20my%20free%20first%20month">Start free</a>
-</div></header>
-<main id="top">
-<section class="hero"><div class="wrap hero-grid">
-<div>
-<p class="eyebrow">For plumbing, HVAC &amp; home-service businesses</p>
-<h1>Never lose a job to a <span class="accent">missed call</span> again.</h1>
-<p class="hero-sub">When you can't answer, RingBack texts the caller back in seconds from your own business number, helps book the job, and follows up for a Google review when the work is done.</p>
-<div class="hero-ctas">
-<a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20start%20my%20free%20first%20month">Get your first month free <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn btn-secondary" href="#demo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>Watch the demo</a>
-</div>
-<div class="hero-note">
-<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>$197/month after</span>
-<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No contract</span>
-<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Works with your current number</span>
+
+<nav aria-label="Main">
+  <div class="pill">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>RingBack</a>
+    <div class="links">
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#calculator">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20first%20month%20free">Start free</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="hero-kicker">For plumbing &amp; HVAC companies · <b>Missed-call text-back</b></p>
+    <h1 class="giant" aria-label="Never miss a job">
+      <span class="row back" aria-hidden="true">Never miss</span>
+      <span class="row front" aria-hidden="true">A <em>job</em> again</span>
+    </h1>
+    <div class="phone-stage" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>8:47 PM</span><span>5G ▰▰▰</span></div>
+        <div class="chat-head"><div class="avatar">R</div><div><b>Your Business</b><span>RingBack is on</span></div></div>
+        <div class="msg sys" data-seq>Missed call · 8:47 PM</div>
+        <div class="msg out" data-seq>Sorry we missed your call! This is the team — what can we help you with tonight?</div>
+        <div class="msg in" data-seq>Pipe burst under the kitchen sink. Water everywhere!</div>
+        <div class="msg out" data-seq>On it. Shut off the valve under the sink — we can have a tech there by 9:30 PM. Book you in?</div>
+        <div class="msg in" data-seq>Yes please!</div>
+        <div class="booked" data-seq><small>Job booked</small><b>Tonight · 9:30 PM</b><span>Burst pipe repair — customer confirmed by text</span></div>
+      </div></div>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-sub">You're under a house. The phone rings. <b>RingBack texts that caller back in seconds</b> from your business number, helps book the job, and later asks for the Google review — so the work goes to you, not the next name on Google.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20first%20month%20free">Get your first month free
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#demo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          Watch the demo</a>
+      </div>
+      <p class="hero-note"><b>$197/month</b> after your free first month · No contract · Cancel anytime</p>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll</div>
+  <div class="hero-side" aria-hidden="true">Texts back in <b>seconds</b><br>Books the job<br>Asks for the review</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
+  <span>Missed call</span><span><b>→</b></span><span>Instant text</span><span><b>→</b></span><span>Job booked</span><span><b>→</b></span><span>Five-star review</span><span><b>→</b></span>
 </div></div>
-<div class="phone" aria-label="Example RingBack text conversation"><div class="phone-screen">
-<div class="phone-bar"><span>8:47 PM</span><span class="phone-notch"></span><span>5G</span></div>
-<div class="chat-head"><strong>Your Business</strong><small>Text message · your business number</small></div>
-<div class="chat" id="chat">
-<div class="event missed">Missed call · 8:47 PM</div>
-<div class="bubble out d1">Sorry we missed your call — this is the team. What can we help you with?<small>Delivered · seconds later</small></div>
-<div class="bubble in d2">Pipe burst under the kitchen sink, water everywhere. Can someone come tonight?</div>
-<div class="bubble out d3">We can. A tech can be there at 9:30 PM. Does that work?</div>
-<div class="bubble in d4">Yes please. See you then.</div>
-<div class="booked d5"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Job booked — 9:30 PM</strong><small>Saved instead of lost to the next company</small></span></div>
-<button class="replay" type="button" onclick="replayChat()">Replay conversation</button>
-</div></div></div>
+
+<section class="demo-sec" id="demo" aria-label="Demo video">
+  <div class="demo-frame">
+    <div class="demo-label"><span class="eyebrow">The demo</span>
+      <div class="display">Watch a missed call<br>become a <em>booked job</em></div></div>
+    <video controls preload="metadata" poster="ringback-demo-poster.jpg" src="ringback-demo.mp4" playsinline></video>
+  </div>
+</section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">How it works</span>
+    <h2>Three steps.<br><em>Zero</em> missed jobs.</h2>
+    <p>No new phone system, no app for your customers to download. RingBack sits on the number you already use and catches the calls you can't.</p>
+  </div>
+  <div class="steps">
+    <article class="step reveal"><span class="tag">Seconds</span><div class="num">01</div>
+      <h3>The call gets missed</h3>
+      <p>After hours, on a job, or just slammed — it happens to every shop. The difference is what happens in the next ten seconds.</p></article>
+    <article class="step reveal"><span class="tag">Automatic</span><div class="num">02</div>
+      <h3>RingBack texts them back</h3>
+      <p>From your business number, in seconds — before they dial your competitor. The conversation starts while the problem is still urgent.</p></article>
+    <article class="step reveal"><span class="tag">Booked</span><div class="num">03</div>
+      <h3>The job gets booked</h3>
+      <p>The text thread turns into a scheduled job. After the work is done, RingBack asks the customer for a Google review, too.</p></article>
+  </div>
 </div></section>
 
-<section class="section section-soft" id="demo"><div class="wrap">
-<div class="section-head center"><p class="eyebrow">See it in action</p><h2>Watch RingBack save a job</h2><p>An after-hours missed call becomes a booked job and a five-star review — in under a minute.</p></div>
-<div class="demo-frame"><video controls preload="metadata" poster="ringback-demo-poster.jpg" src="ringback-demo.mp4"></video></div>
+<section class="calc-sec" id="calculator"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Missed-call calculator</span>
+    <h2>What's a missed<br>call <em>costing you?</em></h2>
+    <p>Drag the sliders to your shop's numbers. This is your math, not ours.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-card reveal">
+      <div class="field"><label for="calls">Missed calls per week <output id="callsOut">6</output></label>
+        <input type="range" id="calls" min="1" max="40" value="6"></div>
+      <div class="field"><label for="value">Average job value <output id="valueOut">$450</output></label>
+        <input type="range" id="value" min="100" max="3000" step="50" value="450"></div>
+      <div class="field" style="margin-bottom:0"><label for="close">Share you'd have won <output id="closeOut">50%</output></label>
+        <input type="range" id="close" min="10" max="100" step="5" value="50"></div>
+    </div>
+    <div class="calc-result reveal">
+      <span class="eyebrow">Walking away every month</span>
+      <div class="big" id="lost">$5,850</div>
+      <p>That's the work quietly going to whoever answers first. RingBack is <b>$197/month</b> — one saved job pays for it many times over, and your <b>first month is free</b>.</p>
+      <a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20first%20month%20free">Get your first month free</a>
+    </div>
+  </div>
 </div></section>
 
-<section class="section" id="how"><div class="wrap">
-<div class="section-head"><p class="eyebrow">How it works</p><h2>Set up once. It answers when you can't.</h2><p>You're on a roof, under a sink, or home for the night. RingBack covers the calls you'd otherwise lose.</p></div>
-<div class="steps">
-<div class="step"><div class="step-num">1</div><h3>A call goes unanswered</h3><p>After hours, on a job, or on the other line — the moment a call is missed, RingBack takes over.</p></div>
-<div class="step"><div class="step-num">2</div><h3>The caller gets a text in seconds</h3><p>From your own business number, not a random one. It asks what they need and helps get the job booked before they call your competitor.</p></div>
-<div class="step"><div class="step-num">3</div><h3>The review asks itself</h3><p>When the job is finished, RingBack asks the customer for a Google review — so good work turns into more calls.</p></div>
+<section><div class="wrap"><div class="review-grid">
+  <div class="reveal">
+    <span class="eyebrow">Google reviews</span>
+    <h2 class="display" style="font-size:clamp(42px,6vw,76px);font-weight:900;text-transform:uppercase;line-height:.95;margin-top:20px">Booked today.<br><em style="font-style:normal;color:var(--accent)">Five stars</em> tomorrow.</h2>
+    <div class="stars" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    </div>
+    <p style="color:var(--muted);font-size:17.5px;line-height:1.65;max-width:520px">When the job's finished, RingBack texts the customer and asks for a Google review — while the fixed pipe and the fast response are still fresh. More reviews, higher on the map, more calls coming in.</p>
+  </div>
+  <div class="reveal">
+    <div class="review-card">
+      <div class="who"><div class="avatar">★</div><div><b>After the job</b><span>Review request by text</span></div></div>
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      </div>
+      <p>“Thanks for having us out today! If we earned it, a quick Google review means the world to a local shop.”</p>
+    </div>
+    <p class="note">Illustration of the review-request text your customers receive.</p>
+  </div>
 </div></div></section>
 
-<section class="section section-soft" id="calculator"><div class="wrap calc-grid">
-<div><p class="eyebrow">Missed-call calculator</p><h2 class="h2">What are missed calls costing you?</h2>
-<p class="lead" style="margin-bottom:8px">Most callers who hit voicemail don't leave a message — they call the next company on Google. Run your own numbers:</p>
-<div class="math-row"><span>One saved job at a typical ticket</span><strong class="pos">Often $300–$600+</strong></div>
-<div class="math-row"><span>RingBack, per month</span><strong>$197</strong></div>
-<div class="math-row"><span>Jobs it needs to save to pay for itself</span><strong class="pos">One</strong></div>
-<div class="math-row"><span>First month</span><strong class="pos">Free</strong></div></div>
-<div class="calc-card">
-<label for="missed">Calls you miss per week <output id="missedOut">6</output></label><input type="range" id="missed" min="1" max="30" value="6">
-<label for="ticket">Average job value <output id="ticketOut">$450</output></label><input type="range" id="ticket" min="100" max="2000" step="50" value="450">
-<label for="close">Share that would have booked <output id="closeOut">40%</output></label><input type="range" id="close" min="10" max="90" step="5" value="40">
-<div class="calc-result"><div class="big" id="calcBig">$4,680</div><p id="calcNote"></p></div>
+<section id="pricing" style="padding-top:20px"><div class="wrap"><div class="pricing">
+  <div class="reveal">
+    <span class="eyebrow">Pricing</span>
+    <h2 class="display" style="font-size:clamp(42px,6vw,76px);font-weight:900;text-transform:uppercase;line-height:.95;margin:20px 0 22px">One saved job<br>pays for <em style="font-style:normal;color:var(--accent)">months.</em></h2>
+    <p style="color:var(--muted);font-size:17.5px;line-height:1.65;max-width:520px">Flat pricing, no per-text surprises, no contract locking you in. Try it for a month on us — if it doesn't save you a job, don't pay for month two.</p>
+  </div>
+  <div class="price-card reveal">
+    <div class="price">$197<small>/month</small></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>First month free</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Missed-call text-back in seconds, from your number</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Booking help right in the text thread</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Google review requests after finished jobs</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>No contract — cancel anytime</li>
+    </ul>
+    <a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20first%20month%20free">Get your first month free</a>
+  </div>
 </div></div></section>
 
-<section class="section"><div class="wrap review-grid">
-<div><p class="eyebrow">Google reviews, on autopilot</p><h2 class="h2">Happy customers forget to review. RingBack doesn't.</h2>
-<p class="lead">Reviews decide who gets the next call. After every finished job, RingBack sends a polite text with your Google review link — while the good experience is still fresh.</p>
-<ul class="check-list">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sent automatically after the job, no chasing</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One tap from text to your Google listing</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>More reviews, better ranking, more calls</li></ul></div>
-<div class="review-card" aria-label="Example review request">
-<div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57z"/></svg></div>
-<p>"Thanks for having us out today! If we earned it, a quick Google review means the world to a local business like ours."</p>
-<small>The text your customer receives after the job — with your review link attached.</small></div>
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Questions</span>
+    <h2>Before you <em>ask</em></h2></div>
+  <div class="faq reveal">
+    <details><summary>Do I need a new phone number?<span class="plus">+</span></summary>
+      <p>No. RingBack works with the business number your customers already call, and the text-back comes from that same number — so it looks like your shop replied, because it did.</p></details>
+    <details><summary>What if I actually answer the call?<span class="plus">+</span></summary>
+      <p>Nothing happens. RingBack only steps in when a call is missed, so it never interrupts a conversation you're already having.</p></details>
+    <details><summary>How fast is the text-back?<span class="plus">+</span></summary>
+      <p>Seconds after the missed call — fast enough that the caller is usually still looking at their phone instead of dialing the next company on Google.</p></details>
+    <details><summary>What does the free first month include?<span class="plus">+</span></summary>
+      <p>Everything: missed-call text-back, booking help, and Google review requests. After the first month it's $197/month, and there's no contract — cancel anytime if it isn't paying for itself.</p></details>
+    <details><summary>How do I get set up?<span class="plus">+</span></summary>
+      <p>Email <a href="mailto:Ringback997@gmail.com" style="color:var(--accent);font-weight:600">Ringback997@gmail.com</a> and tell us about your shop. We'll get RingBack running on your number and walk you through a test missed call so you can see it work.</p></details>
+  </div>
 </div></section>
 
-<section class="section section-soft" id="pricing"><div class="wrap">
-<div class="section-head center"><p class="eyebrow">Pricing</p><h2>One plan. One saved job pays for it.</h2><p>No tiers, no setup fee, no contract to get locked into.</p></div>
-<div class="price-card"><span class="price-badge">First month free</span>
-<div class="price">$197<span> / month</span></div><p class="price-sub">Starts after your free first month. Cancel anytime.</p>
-<ul class="check-list">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Instant text-back on every missed call</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Texts from your own business number</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Helps book the job, day or night</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Google review requests after finished jobs</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No contract — month to month</li></ul>
-<a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20start%20my%20free%20first%20month">Get your first month free</a>
-<p class="price-foot">Prefer to see it first? <a href="#demo" style="font-weight:600;color:var(--green)">Watch the demo</a></p></div>
+<section class="final"><div class="wrap reveal">
+  <div class="giant2">Your next job<br>is <em>calling.</em></div>
+  <p>Make sure it doesn't go to voicemail — or to your competitor. First month free, no contract.</p>
+  <a class="btn btn-primary" style="padding:19px 40px;font-size:17.5px" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20first%20month%20free">Get your first month free
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></section>
 
-<section class="section" id="faq"><div class="wrap">
-<div class="section-head center"><p class="eyebrow">FAQ</p><h2>Questions, answered</h2></div>
-<div class="faq">
-<details><summary>Do I need a new phone number?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. RingBack works with the business number you already have, and the texts come from that number — so customers see a name they recognize, not a stranger.</p></details>
-<details><summary>What happens when I do answer?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Nothing. RingBack only steps in on calls that go unanswered. Answered calls work exactly as they do today.</p></details>
-<details><summary>I already have a receptionist or answering service. Does this still help?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes — think of RingBack as backup for the gaps: after hours, lunch, busy lines, and the calls that slip through. A text in seconds beats a voicemail they'll never leave.</p></details>
-<details><summary>How does the free first month work?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Your first month is free so you can watch it catch missed calls before you pay a cent. After that it's $197/month, month to month, no contract. If it doesn't save you a job, cancel.</p></details>
-<details><summary>How do I get started?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Email <a href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20start%20my%20free%20first%20month" style="font-weight:600;color:var(--green)">Ringback997@gmail.com</a> and we'll get RingBack set up on your number. Setup is quick and we test it with you before it goes live.</p></details>
-</div></div></section>
-
-<section><div class="wrap"><div class="final">
-<h2>Your next missed call could be a booked job.</h2>
-<p>Try RingBack free for a month. If it doesn't catch work you'd have lost, you pay nothing.</p>
-<a class="btn btn-primary" href="mailto:Ringback997@gmail.com?subject=RingBack%20%E2%80%94%20start%20my%20free%20first%20month" style="padding:14px 26px;font-size:16px">Get your first month free <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div></div></section>
-</main>
 <footer><div class="wrap foot">
-<span><strong style="color:var(--ink)">RingBack</strong> · Rockledge, FL · <a href="mailto:Ringback997@gmail.com">Ringback997@gmail.com</a></span>
-<span><a href="#demo">Demo</a> &nbsp;·&nbsp; <a href="#pricing">Pricing</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a></span>
+  <a class="logo" href="#top"><i aria-hidden="true"></i>RingBack</a>
+  <span>RingBack · Rockledge, FL · <a href="mailto:Ringback997@gmail.com">Ringback997@gmail.com</a></span>
+  <span>$197/month · First month free · No contract</span>
 </div></footer>
+
 <script>
-function replayChat(){var c=document.getElementById('chat');var n=c.cloneNode(true);c.parentNode.replaceChild(n,c);}
-(function(){var m=document.getElementById('missed'),t=document.getElementById('ticket'),cl=document.getElementById('close');
-function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
-function up(){document.getElementById('missedOut').textContent=m.value;document.getElementById('ticketOut').textContent=fmt(+t.value);document.getElementById('closeOut').textContent=cl.value+'%';
-document.getElementById('calcBig').textContent=fmt(+m.value*4.33*(+cl.value/100)*+t.value);
-document.getElementById('calcNote').textContent='in jobs walking to competitors every month, at those numbers. RingBack is $197 — and the first month is free.';}
-[m,t,cl].forEach(function(e){e.addEventListener('input',up);});up();})();
+// hero phone sequence, looping
+(function(){
+  var msgs=[].slice.call(document.querySelectorAll('[data-seq]'));
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){msgs.forEach(function(m){m.classList.add('show')});return;}
+  function play(){
+    msgs.forEach(function(m){m.classList.remove('show')});
+    msgs.forEach(function(m,i){setTimeout(function(){m.classList.add('show')},700+i*1050)});
+    setTimeout(play,700+msgs.length*1050+4200);
+  }
+  play();
+})();
+// marquee duplicate for seamless loop
+(function(){var t=document.getElementById('marquee');t.innerHTML+=t.innerHTML+t.innerHTML+t.innerHTML;})();
+// scroll reveal
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+// calculator
+(function(){
+  var calls=document.getElementById('calls'),value=document.getElementById('value'),close=document.getElementById('close');
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  function fill(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',p+'%')}
+  function update(){
+    [calls,value,close].forEach(fill);
+    document.getElementById('callsOut').textContent=calls.value;
+    document.getElementById('valueOut').textContent=money(+value.value);
+    document.getElementById('closeOut').textContent=close.value+'%';
+    document.getElementById('lost').textContent=money(calls.value*4.33*value.value*close.value/100);
+  }
+  [calls,value,close].forEach(function(el){el.addEventListener('input',update)});
+  update();
+})();
 </script>
 </body>
 </html>
