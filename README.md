@@ -8,7 +8,7 @@ RingBack texts missed callers back in seconds from a home-service business's own
 
 ## What's here
 
-- `index.html` — the complete landing page (self-contained: inline CSS/JS, animated phone demo, missed-call calculator, pricing, FAQ, call/text CTAs). No build step.
+- `index.html` — the complete landing page (self-contained: inline CSS/JS, animated phone conversation, embedded demo video, missed-call calculator, pricing, FAQ; single primary CTA "Get your first month free" (email) + secondary "Watch the demo"). No build step.
 
 ## Deployment
 
@@ -28,5 +28,4 @@ Connect this repository to the Cloudflare Pages project `ringback` (Pages projec
 
 ## Pending
 
-- Embed the RingBack demo video on the page once the final cut is ready, then redeploy.
 - Attach a custom domain in the Pages project when available.
